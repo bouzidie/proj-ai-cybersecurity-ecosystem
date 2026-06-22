@@ -1,0 +1,5 @@
+{
+  "agent": "attribution",
+  "question": "Who is behind a ransomware attack on a hospital?",
+  "model": "llama-3.3-70b-versatile"
+}

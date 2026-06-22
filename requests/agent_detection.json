@@ -1,0 +1,5 @@
+{
+  "agent": "detection",
+  "question": "How to detect T1021.001 RDP lateral movement?",
+  "model": "llama-3.3-70b-versatile"
+}

@@ -1,0 +1,5 @@
+{
+  "agent": "cti_analyst",
+  "question": "What is T1566.002 Spearphishing Link?",
+  "model": "llama-3.3-70b-versatile"
+}
