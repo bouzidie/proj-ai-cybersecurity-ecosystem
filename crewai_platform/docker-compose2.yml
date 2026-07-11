@@ -1,0 +1,35 @@
+networks:
+  medflow_net:
+    driver: bridge
+
+services:
+
+  red_team_platform:
+    build: ./red_team_platform
+    container_name: red_team_platform
+    env_file: .env
+    networks:
+      - medflow_net
+    ports:
+      - "9000:9000"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      - medflow_ldap
+    restart: unless-stopped
+
+  medflow_ldap:
+    build: ./fake_ad
+    container_name: medflow_ldap
+    environment:
+      - LDAP_ORGANISATION=MedFlow Healthcare
+      - LDAP_DOMAIN=medflow.local
+      - LDAP_ADMIN_PASSWORD=MedFlow@Admin2024
+    networks:
+      - medflow_net
+    ports:
+      - "389:389"
+    restart: unless-stopped

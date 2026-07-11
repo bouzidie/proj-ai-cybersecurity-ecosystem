@@ -1,0 +1,75 @@
+networks:
+  medflow_net:
+    driver: bridge
+
+services:
+
+  # ═══════════════════════════════════════════════════════════════
+  # RED TEAM PLATFORM (offensif : nmap, web, ad, blockchain)
+  # ═══════════════════════════════════════════════════════════════
+  red_team_platform:
+    build: ./red_team_platform
+    container_name: red_team_platform
+    env_file: .env
+    networks:
+      - medflow_net
+    ports:
+      - "9000:9000"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      - medflow_ldap
+    restart: unless-stopped
+
+  medflow_ldap:
+    build: ./fake_ad
+    container_name: medflow_ldap
+    environment:
+      - LDAP_ORGANISATION=MedFlow Healthcare
+      - LDAP_DOMAIN=medflow.local
+      - LDAP_ADMIN_PASSWORD=MedFlow@Admin2024
+    networks:
+      - medflow_net
+    ports:
+      - "389:389"
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════
+  # BLUE TEAM PLATFORM (defensif : collection, enrichment,
+  # correlation, prediction, reporting, response)
+  # ═══════════════════════════════════════════════════════════════
+  blue_team_platform:
+    build: ./blue_team_platform
+    container_name: blue_team_platform
+    env_file: .env
+    networks:
+      - medflow_net
+    ports:
+      - "9100:9100"
+    depends_on:
+      - neo4j
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════
+  # NEO4J - knowledge graph central (correlation_agent)
+  # Interface web : http://localhost:7474 (login: neo4j / voir .env)
+  # ═══════════════════════════════════════════════════════════════
+  neo4j:
+    image: neo4j:5.19-community
+    container_name: medflow_neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:-medflow_neo4j_pass}
+    networks:
+      - medflow_net
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:

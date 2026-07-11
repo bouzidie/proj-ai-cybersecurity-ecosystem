@@ -1,0 +1,28 @@
+dn: ou=people,dc=medflow,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=medflow,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: cn=admin-group,ou=groups,dc=medflow,dc=local
+objectClass: groupOfNames
+cn: admin-group
+member: cn=jsmith,ou=people,dc=medflow,dc=local
+
+dn: cn=jsmith,ou=people,dc=medflow,dc=local
+objectClass: inetOrgPerson
+cn: jsmith
+sn: Smith
+mail: jsmith@medflow.local
+title: Domain Admin
+userPassword: {SSHA}changeme
+
+dn: cn=akhan,ou=people,dc=medflow,dc=local
+objectClass: inetOrgPerson
+cn: akhan
+sn: Khan
+mail: akhan@medflow.local
+title: Backend Developer
+userPassword: {SSHA}changeme
