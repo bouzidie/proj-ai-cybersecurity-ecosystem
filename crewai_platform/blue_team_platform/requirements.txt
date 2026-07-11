@@ -1,0 +1,12 @@
+# CrewAI Framework
+crewai==0.130.0
+crewai-tools==0.38.0
+
+# API Server
+fastapi==0.110.0
+uvicorn==0.24.0
+python-dotenv==1.0.0
+
+# Tools Dependencies
+requests==2.31.0
+neo4j==5.19.0
